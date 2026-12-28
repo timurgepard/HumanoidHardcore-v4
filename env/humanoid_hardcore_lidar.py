@@ -84,8 +84,8 @@ def _pitch_matrix_y(pitch_rad: float) -> np.ndarray:
 
 
 def _build_lidar_dirs(
-    n_horiz_rays: int = 4,
-    n_vert_rays: int = 4,
+    n_horiz_rays: int = 8,
+    n_vert_rays: int = 8,
     horiz_fov_deg: float = 45.0,
     vert_fov_deg: float = 45.0,
     vert_center_deg: float = -45.0,
@@ -169,8 +169,8 @@ class HumanoidHardcore(gym.Wrapper):
     def __init__(
         self,
         # Основной (нижний) сенсор на pelvis
-        n_horiz_rays: int = 4,
-        n_vert_rays: int = 4,
+        n_horiz_rays: int = 8,
+        n_vert_rays: int = 8,
         lidar_mode: str = "grid",
         lidar_projection: str = "pinhole",
         horiz_fov_deg: float = 45.0,
@@ -180,20 +180,20 @@ class HumanoidHardcore(gym.Wrapper):
         render_mode: str | None = None,
         floor_z: float = -0.618,
         width_y: float = 40.0,
-        lidar_offset: tuple[float, float, float] = (0.12, 0.0, 0.05),
+        lidar_offset: tuple[float, float, float] = (0.1, 0.0, 0.03),
         filter_slabs_only: bool = False,
         # Второй сенсор на голове (в humanoid_base.xml 'head' — это geom внутри body 'torso')
         use_head_lidar: bool = True,
         head_geom_name: str = "head",
-        head_n_horiz_rays: int = 4,
-        head_n_vert_rays: int = 4,
+        head_n_horiz_rays: int = 8,
+        head_n_vert_rays: int = 8,
         head_lidar_mode: str = "grid",
         head_lidar_projection: str = "pinhole",
         head_horiz_fov_deg: float = 45.0,
         head_vert_fov_deg: float = 45.0,
         head_vert_center_deg: float = -45.0,
         head_max_range: float = 4.0,
-        head_lidar_offset: tuple[float, float, float] = (0.09, 0.0, 0.),
+        head_lidar_offset: tuple[float, float, float] = (0.1, 0.0, 0.),
     ):
         xml_path = make_xml(width_y=width_y, floor_z=floor_z)
         env = _make_humanoid_xml(str(xml_path), render_mode=render_mode)
