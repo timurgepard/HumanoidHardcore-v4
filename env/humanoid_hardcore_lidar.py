@@ -286,9 +286,8 @@ class HumanoidHardcore(gym.Wrapper):
         self._gid = np.zeros(1, dtype=np.int32)
 
         self._slab_ids_arr = np.asarray(self.slab_ids, dtype=np.int32)
-        t = np.clip((self.slab_x - 2.0) / 120.0, 0.0, 1.0)
-        caps = 0.01 + 0.34 * (t * t * (3.0 - 2.0 * t))
-        caps[np.abs(self.slab_x) <= 2.0] = 0.0
+        t = np.clip((self.slab_x - 2.0) / 8.0, 0.0, 1.0)
+        caps = 0.05 + 0.34 * (t * t * (3.0 - 2.0 * t))
         self._slab_caps = caps
         self._slab_zero_prob = 0.25
         self._slab_base_z = -self.slab_hz
